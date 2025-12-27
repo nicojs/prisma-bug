@@ -1,0 +1,25 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+datasource db {
+  provider = "sqlite"
+}
+
+generator client {
+  provider      = "prisma-client"
+  output        = "../generated/prisma"
+}
+
+model Organization {
+  id    Int                 @id @default(autoincrement())
+  name  String              @unique
+  types OrganizationType[]
+}
+
+model OrganizationType {
+  organizationId Int
+  type           Int
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@id([organizationId, type])
+}
